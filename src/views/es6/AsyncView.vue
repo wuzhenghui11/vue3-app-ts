@@ -134,6 +134,70 @@
     console.log(e); // 捕获到了 打印出来了
   }
 
+  function fn3() {
+    console.log('fn3 run')
+    throw new Error('错误')
+  }
+  function fn2() {
+    try {
+      fn3()
+    } catch (e) {
+      console.log(e.stack)
+    }
+  }
+  function fn1() {
+    fn2()
+  }
+  fn1()
+  /**
+   * 执行过程调用栈变化：
+
+    1. 执行全局代码 → `全局(global)` 入栈
+    2. 调用 `fn1()` → `fn1` 入栈 → 现在栈：`[global, fn1]`
+    3. fn1 内部调用 `fn2()` → `fn2` 入栈 → `[global, fn1, fn2]`
+    4. fn2 内部调用 `fn3()` → `fn3` 入栈 → `[global, fn1, fn2, fn3]`
+    5. fn3 执行完，return → **fn3 出栈**
+    6. fn2 执行完 → fn2 出栈
+    7. fn1 执行完 → fn1 出栈
+    8. 全部结束，global 出栈，栈清空
+
+    如果 fn3 里面报错，打印 `e.stack`，就会完整列出：`fn3 → fn2 → fn1 → global`
+    这就是**错误堆栈信息**，用来追踪函数调用链路。
+   */
+
+  async function errorForOf () {
+    let ret = null
+    const arr = [1, 3, 2, 4]
+    // try {
+      for (let item of arr) {
+        if (item === 2) {
+          ret = await Promise.reject(item)
+        } else {
+          ret = await item
+        }
+      }
+    /* } catch (e) {
+      console.log(e)
+    } */
+    return ret
+  }
+  errorForOf().then((value) => {
+    // value = 3
+    console.log(value, 'errorForOf');
+  }, (e) => {
+    console.log(e, 'error');
+  })
+  try {
+    for (let i of [1,2,3]) {
+      if (i === 2) {
+        throw new Error('抛出错误会中断循环吗? 不仅会 程序也会中断 除非try catch 捕获')
+      }
+      console.log(i);
+    }
+  } catch (e) {
+    console.log(e);
+  }
+  
 
   onMounted(() => {
     init()
