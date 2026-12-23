@@ -109,13 +109,13 @@
           <a-form-item
             :label="t('login.username')"
             name="username">
-            <a-input v-color:test.aa="'red'" v-model:value="formState.username" />
+            <a-input v-color:test.aa="'red'" placeholder="请输入用户名" v-model:value="formState.username" />
           </a-form-item>
 
           <a-form-item
             :label="t('login.password')"
             name="password">
-            <a-input-password v-model:value="formState.password" />
+            <a-input-password placeholder="请输入密码" v-model:value="formState.password" />
           </a-form-item>
 
           <a-form-item name="remember" :wrapper-col="{ offset: 6, span: 18 }">
@@ -145,21 +145,321 @@
 
 <style scoped lang="less">
 .lg-bg {
-  background-color: rgb(246, 240, 218);
+  --login-primary: #0a7f5f;
+  --login-primary-dark: #07654c;
+  --login-primary-soft: #e8f7f1;
+  --login-ink: #102b24;
+  --login-text: #344c45;
+  --login-border: #d7e3de;
+  --login-surface: #ffffff;
+  --login-surface-soft: #f7fbf9;
+  --login-error: #b42318;
+
   width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
   height: 100%;
+  background-color: #06382f;
+  background-image:
+    radial-gradient(circle at 15% 18%, rgba(14, 222, 153, 0.2), transparent 42%),
+    radial-gradient(circle at 85% 82%, rgba(86, 179, 255, 0.14), transparent 44%),
+    linear-gradient(140deg, #04241f 0%, #083d33 50%, #0a5543 100%);
+  background-attachment: fixed;
 }
+
 .login-box {
-  box-shadow: 0 0 3px rgba(198, 197, 197, .3);
-  border: 1px solid rgb(198, 197, 197);
-  border-radius: 2px;
-  min-width: 400px;
   position: fixed;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
+  width: min(420px, calc(100vw - 32px));
+  min-width: 0;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 22px;
+  background: var(--login-surface);
+  box-shadow:
+    0 30px 70px rgba(2, 20, 16, 0.42),
+    0 2px 8px rgba(2, 20, 16, 0.16);
+  color: var(--login-text);
+
+  &::before {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, #0ede99 0%, #0a7f5f 55%, #0a5f4c 100%);
+  }
+}
+
+.login-content {
+  padding: 34px 34px 32px;
+
+  :deep(.ant-form-item) {
+    margin-bottom: 18px;
+  }
+
+  :deep(.ant-form-item > .ant-col) {
+    flex: 0 0 100%;
+    max-width: 100%;
+    margin-left: 0;
+  }
+
+  :deep(.ant-form-item-label) {
+    padding: 0 0 6px;
+    text-align: left;
+    line-height: 1.4;
+  }
+
+  :deep(.ant-form-item-label > label) {
+    height: auto;
+    color: var(--login-ink);
+    font-size: 13px;
+    font-weight: 600;
+
+    &::after {
+      display: none;
+    }
+  }
+
+  :deep(.ant-input) {
+    height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--login-border);
+    border-radius: 10px;
+    background: var(--login-surface-soft);
+    color: var(--login-ink) !important;
+    font-size: 15px;
+    line-height: 1.5;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      background-color 0.2s ease;
+
+    &::placeholder {
+      color: #8fa29b;
+    }
+
+    &:hover {
+      border-color: #9ecbb9;
+    }
+
+    &:focus,
+    &-focused {
+      border-color: var(--login-primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(10, 127, 95, 0.14);
+      outline: none;
+    }
+  }
+
+  :deep(.ant-input-affix-wrapper) {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--login-border);
+    border-radius: 10px;
+    background: var(--login-surface-soft);
+    box-shadow: none;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      background-color 0.2s ease;
+
+    &:hover {
+      border-color: #9ecbb9;
+    }
+
+    &-focused,
+    &:focus-within {
+      border-color: var(--login-primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(10, 127, 95, 0.14);
+    }
+  }
+
+  :deep(.ant-input-affix-wrapper > input.ant-input) {
+    height: auto;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--login-ink) !important;
+    font-size: 15px;
+    line-height: 1.5;
+
+    &:hover,
+    &:focus,
+    &-focused {
+      border: none;
+      background: transparent;
+      box-shadow: none;
+    }
+  }
+
+  :deep(.ant-input-password-icon) {
+    margin: -6px;
+    padding: 6px;
+    color: #8da099;
+    cursor: pointer;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: var(--login-primary);
+    }
+  }
+
+  :deep(.ant-form-item-has-error .ant-input),
+  :deep(.ant-form-item-has-error .ant-input-affix-wrapper) {
+    border-color: #d92d20;
+    background: #fffafa;
+  }
+
+  :deep(.ant-form-item-has-error .ant-input:focus),
+  :deep(.ant-form-item-has-error .ant-input-affix-wrapper-focused),
+  :deep(.ant-form-item-has-error .ant-input-affix-wrapper:focus-within) {
+    border-color: #d92d20;
+    box-shadow: 0 0 0 3px rgba(217, 45, 32, 0.12);
+  }
+
+  :deep(.ant-form-item-explain-error) {
+    margin-top: 4px;
+    color: var(--login-error);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  :deep(.ant-checkbox-wrapper) {
+    color: var(--login-text);
+    font-size: 13px;
+    line-height: 1.5;
+    user-select: none;
+  }
+
+  :deep(.ant-checkbox-inner) {
+    width: 18px;
+    height: 18px;
+    border-color: #bfd3cb;
+    border-radius: 5px;
+  }
+
+  :deep(.ant-checkbox-checked .ant-checkbox-inner) {
+    border-color: var(--login-primary);
+    background-color: var(--login-primary);
+  }
+
+  :deep(.ant-checkbox-wrapper:hover .ant-checkbox-inner),
+  :deep(.ant-checkbox:hover .ant-checkbox-inner) {
+    border-color: var(--login-primary);
+  }
+
+  :deep(.ant-checkbox-checked::after) {
+    border-color: var(--login-primary);
+  }
+
+  :deep(.ant-checkbox-input:focus + .ant-checkbox-inner) {
+    border-color: var(--login-primary);
+  }
+
+  :deep(.ant-btn) {
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease,
+      box-shadow 0.2s ease,
+      transform 0.12s ease;
+  }
+
+  :deep(.ant-btn-primary) {
+    border: none;
+    color: #ffffff;
+    background: linear-gradient(135deg, #0b8a66 0%, #087358 100%);
+    box-shadow: 0 10px 22px rgba(10, 127, 95, 0.24);
+
+    &:hover,
+    &:focus {
+      color: #ffffff;
+      background: linear-gradient(135deg, #0a7d5d 0%, #07654d 100%);
+      box-shadow: 0 12px 26px rgba(10, 127, 95, 0.28);
+    }
+
+    &:active {
+      background: linear-gradient(135deg, #086d52 0%, #055642 100%);
+      box-shadow: 0 5px 12px rgba(10, 127, 95, 0.22);
+    }
+  }
+
+  :deep(.ant-btn:not(.ant-btn-primary):not(.ant-btn-link)) {
+    border-color: var(--login-border);
+    color: var(--login-ink);
+    background: #ffffff;
+
+    &:hover,
+    &:focus {
+      border-color: var(--login-primary);
+      color: var(--login-primary);
+      background: var(--login-primary-soft);
+    }
+  }
+
+  :deep(.ant-btn-link) {
+    height: 36px;
+    padding: 0 10px;
+    border: none;
+    color: var(--login-primary);
+    background: transparent;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: none;
+
+    &:hover,
+    &:focus {
+      color: var(--login-primary-dark);
+      background: transparent;
+    }
+  }
+
+  :deep(.ant-btn:focus-visible) {
+    outline: 3px solid rgba(10, 127, 95, 0.3);
+    outline-offset: 2px;
+  }
+
+  :deep(.ant-space) {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-box {
+    width: calc(100vw - 24px);
+    border-radius: 18px;
+  }
+
   .login-content {
-    padding: 10px;
+    padding: 26px 20px 24px;
+
+    :deep(.ant-form-item) {
+      margin-bottom: 16px;
+    }
+
+    :deep(.ant-btn:not(.ant-btn-link)) {
+      min-width: 96px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-content :deep(*) {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
 </style>
