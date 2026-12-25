@@ -127,13 +127,15 @@
       theme="dark">
       <a-sub-menu
         v-for="(item, index) in menus"
-        :key="`sub${index}`">
+        :key="`sub${index}`"
+        :title="item.name">
         <template #title>
           {{ item.name }}
         </template>
         <a-menu-item
           v-for="(cItem, cIndex) in item.children"
           :key="`sub${index}-${cIndex}`"
+          :title="cItem.name"
           @click="handleClick(cItem)">
           {{ cItem.name }}
         </a-menu-item>
