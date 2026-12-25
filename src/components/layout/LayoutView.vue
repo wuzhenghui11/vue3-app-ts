@@ -38,15 +38,20 @@
     display: flex;
     .siderbar {
       height: 100%;
-      overflow: auto;
+      overflow-x: hidden;
+      overflow-y: auto;
     }
     .content-wrap {
       display: flex;
+      flex: 1;
+      min-width: 0;
       padding: 7px 0 0 7px;
       overflow: hidden;
       height: 100%;
       background-color: rgb(243, 243, 243);
       .content{
+        min-width: 0;
+        width: 100%;
         padding: 5px;
         background-color: #fff;
         height: 100%;

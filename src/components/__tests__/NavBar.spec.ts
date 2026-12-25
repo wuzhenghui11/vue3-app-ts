@@ -71,7 +71,7 @@ describe('NavBar 文档入口菜单', () => {
     const links = document.body.querySelectorAll<HTMLAnchorElement>('.nav-doc-link')
     expect(links).toHaveLength(4)
     expect(Array.from(links).map(link => link.textContent?.trim())).toEqual([
-      'es6',
+      'ES6',
       'MDN',
       'Vue 官方中文文档',
       'Ant Design for Vue 中文文档',
