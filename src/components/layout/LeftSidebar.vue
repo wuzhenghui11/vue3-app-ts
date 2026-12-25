@@ -1,11 +1,42 @@
 <script setup lang="ts">
-  import { onBeforeUnmount, ref } from 'vue'
+  import { onBeforeUnmount, ref, watch } from 'vue'
   import { useRouter } from 'vue-router'
   import routes from '@/router/routes'
 
   const MIN_SIDER_WIDTH = 200
   const MAX_SIDER_WIDTH = 500
   const STORAGE_KEY = 'app:sidebar-width'
+  const MENU_STATE_KEY = 'app:sidebar-menu'
+
+  type MenuIndex = {
+    pathToMenu: Record<string, { selectedKey: string; parentKey: string }>
+    keyToPath: Record<string, string>
+    validSubKeys: Set<string>
+  }
+
+  type MenuState = {
+    path: string
+    openKeys: string[]
+  }
+
+  function buildMenuIndex (menuList: any[]): MenuIndex {
+    const pathToMenu: MenuIndex['pathToMenu'] = {}
+    const keyToPath: MenuIndex['keyToPath'] = {}
+    const validSubKeys = new Set<string>()
+
+    menuList.forEach((item: any, index: number) => {
+      const parentKey = `sub${index}`
+      validSubKeys.add(parentKey)
+
+      ;(item.children || []).forEach((cItem: any, cIndex: number) => {
+        const selectedKey = `${parentKey}-${cIndex}`
+        pathToMenu[cItem.path] = { selectedKey, parentKey }
+        keyToPath[selectedKey] = cItem.path
+      })
+    })
+
+    return { pathToMenu, keyToPath, validSubKeys }
+  }
 
   function clampWidth (width: number) {
     return Math.min(MAX_SIDER_WIDTH, Math.max(MIN_SIDER_WIDTH, Math.round(width)))
@@ -23,7 +54,7 @@
   }
 
   const router = useRouter()
-  const selectedKeys = ref([])
+  const selectedKeys = ref<string[]>([])
   const openKeys = ref<string[]>([])
   const siderWidth = ref(readStoredWidth())
   const isResizing = ref(false)
@@ -93,6 +124,105 @@
   })
 
   const menus = ref(routes)
+  const menuIndex = buildMenuIndex(menus.value)
+
+  function readStoredMenuState (): MenuState | null {
+    try {
+      const raw = window.localStorage.getItem(MENU_STATE_KEY)
+      if (!raw) return null
+
+      const parsed = JSON.parse(raw)
+      if (!parsed || typeof parsed.path !== 'string') return null
+      // 存储的菜单标识已不存在时视为无效，交由默认状态降级处理。
+      if (!menuIndex.pathToMenu[parsed.path]) return null
+
+      return {
+        path: parsed.path,
+        openKeys: Array.isArray(parsed.openKeys)
+          ? parsed.openKeys.filter((key: unknown): key is string => {
+            return typeof key === 'string' && menuIndex.validSubKeys.has(key)
+          })
+          : [],
+      }
+    } catch {
+      return null
+    }
+  }
+
+  function saveMenuState (state: MenuState) {
+    try {
+      window.localStorage.setItem(MENU_STATE_KEY, JSON.stringify(state))
+    } catch {
+      // 存储不可用时仅保留当前会话内的菜单状态。
+    }
+  }
+
+  function clearStoredMenuState () {
+    try {
+      window.localStorage.removeItem(MENU_STATE_KEY)
+    } catch {
+      // 忽略存储不可用的情况。
+    }
+  }
+
+  function applyMenuState (state: MenuState) {
+    const menu = menuIndex.pathToMenu[state.path]
+    if (!menu) return false
+
+    selectedKeys.value = [menu.selectedKey]
+    openKeys.value = Array.from(new Set([...state.openKeys, menu.parentKey]))
+    saveMenuState({ path: state.path, openKeys: openKeys.value })
+    return true
+  }
+
+  function resetMenuState () {
+    selectedKeys.value = []
+    openKeys.value = []
+    clearStoredMenuState()
+  }
+
+  function restoreMenuState () {
+    const storedState = readStoredMenuState()
+    const routePath = router.currentRoute.value.path
+
+    // 当前路由可命中菜单时以路由为准，避免深链接与存储状态冲突。
+    if (menuIndex.pathToMenu[routePath]) {
+      applyMenuState({
+        path: routePath,
+        openKeys: storedState?.path === routePath ? storedState.openKeys : [],
+      })
+      return
+    }
+
+    if (storedState && applyMenuState(storedState)) return
+
+    resetMenuState()
+  }
+
+  restoreMenuState()
+
+  watch(() => router.currentRoute.value.path, (path) => {
+    const menu = menuIndex.pathToMenu[path]
+
+    // 存储标识不存在或已移除时，降级为默认初始状态。
+    if (!menu) {
+      resetMenuState()
+      return
+    }
+
+    selectedKeys.value = [menu.selectedKey]
+    openKeys.value = Array.from(new Set([...openKeys.value, menu.parentKey]))
+    saveMenuState({ path, openKeys: openKeys.value })
+  })
+
+  // 记录用户手动展开/收起的层级，刷新后保持一致。
+  watch(openKeys, (keys) => {
+    const [selectedKey] = selectedKeys.value
+    const path = selectedKey ? menuIndex.keyToPath[selectedKey] : undefined
+    if (!path) return
+
+    saveMenuState({ path, openKeys: keys })
+  })
 
   const handleClick = (value: any) => {
     // router.push({
