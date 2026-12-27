@@ -61,9 +61,6 @@
 </template>
 
 <script setup lang="ts">
-  import { reactive, ref, toRaw, getCurrentInstance, onMounted } from 'vue'
-  const globalProperties: any = (getCurrentInstance() as any).appContext.config.globalProperties
-
   let s1: any = Symbol.for('s1')
 
   console.log(Symbol.keyFor(s1))
@@ -82,9 +79,6 @@
   // 只接受 对象或者Symbol 值作为键名 不能为其他
   // const weakMap = new WeakMap()
   // weakMap.set(s1, '只能symbol')
-  onMounted(() => {
-    globalProperties.$hljs.highlightAll()
-  })
 
 </script>
 

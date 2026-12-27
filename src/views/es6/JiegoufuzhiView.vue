@@ -1,7 +1,6 @@
 <template>
   <div>
     <highlightjs
-      language="js"
       code="
       // 报错
       let [foo] = 1;
@@ -105,17 +104,6 @@
     解构赋值的规则是，只要等号右边的值不是对象或数组，就先将其转为对象。由于undefined和null无法转为对象，所以对它们进行解构赋值，都会报错。
   </div>
 </template>
-<script setup lang="ts">
-  import { ref, onMounted, getCurrentInstance } from 'vue'
-  const globalProperties: any = (getCurrentInstance() as any).appContext.config.globalProperties
-  const code = ref(``)
-  const { log } = console
-
-  onMounted(() => {
-    log(123)
-    globalProperties.$hljs.highlightAll()
-  })
-</script>
 <style scoped lang="less">
 
 </style>

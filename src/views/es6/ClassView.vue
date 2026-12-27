@@ -142,8 +142,7 @@ person.sayName(); // 张三
 </template>
 
 <script setup lang="ts">
-  import { reactive, ref, toRaw, onMounted, getCurrentInstance } from 'vue'
-  const globalProperties: any = (getCurrentInstance() as any).appContext.config.globalProperties
+  import { ref } from 'vue'
 
   const code = ref(`
   const bar = Symbol('bar');
@@ -210,10 +209,6 @@ person.sayName(); // 张三
   const parent = new Parent(1, 2)
   Parent._count // 0
   `)
-
-  onMounted(() => {
-    globalProperties.$hljs.highlightAll()
-  })
 </script>
 
 <style scoped lang="less">
