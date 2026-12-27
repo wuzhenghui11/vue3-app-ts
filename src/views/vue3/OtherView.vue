@@ -17,11 +17,7 @@
   }
   const route = useRoute()
 
-  const { x, y } = useMouse()
-
-  defineProps<{
-    msg: string
-  }>()
+  // const { x, y } = useMouse()
   
   const bigData = ref<TestBigData[]>([])
 
@@ -50,10 +46,11 @@
 </script>
 
 <template>
-  <p>x: {{ x }}</p>
-  <p>y: {{ y }}</p>
+  <div class="other-view">
+  <!-- <p>x: {{ x }}</p> -->
+  <!-- <p>y: {{ y }}</p> -->
   {{ state.count }}
-  <c-icon :name="1212" @c-click="(name: string) => onClick(name)"></c-icon>
+  <c-icon name="1212" @c-click="(name: string) => onClick(name)"></c-icon>
   <div v-for="(item, index) in bigData" :key="index">
     {{ item.text }}
   </div>
@@ -69,7 +66,8 @@
 
   <div class="other">
     <button @click="onBtnClick">click</button>
-    {{  rc.counter }}
+    {{ rc.counter }}
+  </div>
   </div>
 </template>
 

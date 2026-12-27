@@ -1,5 +1,5 @@
 <template>
-  <div>
+<div>
     <p>下面是一个get方法的第三个参数的例子，它总是指向原始的读操作所在的那个对象，一般情况下就是 Proxy 实例。</p>
     <highlightjs
       langguage="js"
@@ -144,7 +144,6 @@
     <a-alert
       type="warning"
       message="注意，如果 Proxy对象和 Reflect对象联合使用，前者拦截赋值操作，后者完成赋值的默认行为，而且传入了receiver，那么Reflect.set会触发Proxy.defineProperty拦截。"></a-alert>
-  </div>
   <highlightjs code="
     let p = {
       a: 'a'
@@ -171,6 +170,7 @@
     上面代码中，Proxy.set拦截里面使用了Reflect.set，而且传入了receiver，导致触发Proxy.defineProperty拦截。
     这是因为Proxy.set的receiver参数总是指向当前的 Proxy实例（即上例的obj），而Reflect.set一旦传入receiver，就会将属性赋值到receiver上面（即obj），导致触发defineProperty拦截。如果Reflect.set没有传入receiver，那么就不会触发defineProperty拦截。
   </p>
+</div>
 </template>
   
 <script setup lang='ts'>

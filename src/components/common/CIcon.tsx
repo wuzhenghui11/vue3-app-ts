@@ -1,15 +1,7 @@
-import { defineComponent, defineProps, defineEmits } from 'vue'
+import { defineComponent } from 'vue'
 import type { PropType } from 'vue'
 
 export default defineComponent((props, ctx) => {
-  // const props = defineProps({
-  //   name: {
-  //     type: String as PropType<string>,
-  //     default: ''
-  //   }
-  // })
-  defineEmits(['c-click'])
-
   console.log(props)
   console.log(ctx)
 
@@ -22,6 +14,7 @@ export default defineComponent((props, ctx) => {
   }
 },
 {
+  emits: ['c-click'],
   props: {
     name: {
       type: String as PropType<string>,

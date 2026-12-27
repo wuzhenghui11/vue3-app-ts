@@ -49,7 +49,7 @@
 注意，Node 有计划在未来废除unhandledRejection事件。如果 Promise 内部有未捕获的错误，会直接终止进程，并且进程的退出码不为 0。" />
     <h3>Promise.resolve()</h3>
     <a-alert type="warning" message="需要注意的是，立即resolve()的 Promise 对象，是在本轮“事件循环”（event loop）的结束时执行，而不是在下一轮“事件循环”的开始时。" />
-    <hightlightjs code="
+    <highlightjs code="
       setTimeout(function () {
         console.log('three');
       }, 0);
@@ -77,6 +77,13 @@
   </div>
 </template>
 <script setup>
+new Promise((resolve, reject) => {
+  resolve()
+}).then(() => {
+  return 123
+}).then((params) => {
+  console.log(params)
+})
 // Promise.prototype.finally = function (callback) {
 //   let P = this.constructor;
 //   return this.then(
