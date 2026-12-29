@@ -264,10 +264,10 @@ onMounted(() => {
   box-sizing: border-box;
   min-height: 100%;
   padding: @padding-lg;
-  color: @text-color;
+  color: var(--component-text, @text-color);
   font-size: @font-size-base;
   line-height: @line-height-base;
-  background-color: @layout-body-background;
+  background-color: var(--app-bg, @layout-body-background);
 
   .source-image {
     display: none;
@@ -314,10 +314,10 @@ onMounted(() => {
   box-sizing: border-box;
   height: @input-height-base;
   padding: 0 11px;
-  border: 1px solid @border-color-base;
+  border: 1px solid var(--component-border, @border-color-base);
   border-radius: @border-radius-base;
-  background-color: @component-background;
-  color: @text-color;
+  background-color: var(--component-bg, @component-background);
+  color: var(--component-text, @text-color);
   font-family: inherit;
   font-size: @font-size-base;
   line-height: @line-height-base;
@@ -384,8 +384,8 @@ onMounted(() => {
     right: 11px;
     width: 6px;
     height: 6px;
-    border-right: 1.5px solid @text-color-secondary;
-    border-bottom: 1.5px solid @text-color-secondary;
+    border-right: 1.5px solid var(--component-text-secondary, @text-color-secondary);
+    border-bottom: 1.5px solid var(--component-text-secondary, @text-color-secondary);
     transform: translateY(-70%) rotate(45deg);
     pointer-events: none;
   }
@@ -419,7 +419,7 @@ onMounted(() => {
   display: flex;
   gap: @margin-xs;
   margin-bottom: @margin-sm;
-  color: @text-color-secondary;
+  color: var(--component-text-secondary, @text-color-secondary);
 }
 
 .canvas-wrapper,

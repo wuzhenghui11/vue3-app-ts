@@ -48,12 +48,13 @@
       padding: 7px 0 0 7px;
       overflow: hidden;
       height: 100%;
-      background-color: rgb(243, 243, 243);
+      background-color: var(--app-bg, rgb(243, 243, 243));
       .content{
         min-width: 0;
         width: 100%;
         padding: 5px;
-        background-color: #fff;
+        background-color: var(--app-content-bg, #fff);
+        color: var(--color-text);
         height: 100%;
         overflow: auto;
       }

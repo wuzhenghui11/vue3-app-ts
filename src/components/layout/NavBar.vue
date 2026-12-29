@@ -2,6 +2,7 @@
   import AvatarMenu from './AvatarMenu.vue'
   import { ref, onMounted } from 'vue'
   import { useRouter } from 'vue-router'
+  import { useTheme } from '@/composables/useTheme'
   const router = useRouter()
   const selectedKeys1 = ref('')
 
@@ -36,6 +37,14 @@
 
   function getPopupContainer () {
     return document.body
+  }
+
+  const { currentTheme, currentThemeOption, themeOptions, setTheme } = useTheme()
+
+  function cycleTheme () {
+    const index = themeOptions.findIndex(option => option.value === currentTheme.value)
+    const next = themeOptions[(index + 1) % themeOptions.length]
+    setTheme(next.value)
   }
 </script>
 
@@ -92,6 +101,18 @@
         </a-menu>
       </template>
     </a-dropdown>
+    <a-button
+      type="text"
+      class="nav-theme-trigger"
+      aria-label="切换主题"
+      :title="`切换主题，当前：${currentThemeOption.label}`"
+      @click="cycleTheme">
+      <span
+        class="nav-theme-dot"
+        :style="{ backgroundColor: currentThemeOption.dotColor }"
+        aria-hidden="true"></span>
+      {{ currentThemeOption.label }}
+    </a-button>
     <avatar-menu></avatar-menu>
   </a-layout-header>
 </template>
@@ -153,6 +174,40 @@
     .nav-doc-trigger.is-open .nav-doc-arrow {
       transform: rotate(-135deg) translateY(-1px);
     }
+    .nav-theme-trigger.ant-btn {
+      display: inline-flex;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 64px;
+      padding: 0 16px;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 14px;
+      line-height: 22px;
+      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+      &:hover,
+      &:focus,
+      &:focus-visible {
+        color: #fff;
+        border-bottom-color: rgb(14, 222, 153);
+        background: transparent;
+      }
+      &:focus-visible {
+        outline: 2px solid rgb(14, 222, 153);
+        outline-offset: -2px;
+      }
+    }
+    @media (max-width: 576px) {
+      .nav-theme-trigger.ant-btn {
+        padding: 0 10px;
+      }
+    }
   }
   @media (max-width: 576px) {
     .header {
@@ -168,7 +223,8 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .nav-doc-trigger,
-    .nav-doc-arrow {
+    .nav-doc-arrow,
+    .nav-theme-trigger {
       transition: none;
     }
   }
@@ -206,5 +262,14 @@
         outline-offset: -2px;
       }
     }
+  }
+
+  .nav-theme-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    flex-shrink: 0;
   }
 </style>

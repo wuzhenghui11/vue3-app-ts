@@ -1,0 +1,150 @@
+/*
+ * 组件主题覆盖：antd 组件的背景/文字色是编译期常量，运行时切换主题不会变化。
+ * 这里通过 html[data-theme]（四套主题均带该属性）+ CSS 变量统一覆盖，
+ * 浅色主题的变量值与 antd 默认值一致，因此默认外观不受影响。
+ */
+
+html[data-theme] .ant-card,
+html[data-theme] .ant-card .ant-card-head,
+html[data-theme] .ant-collapse,
+html[data-theme] .ant-collapse > .ant-collapse-item,
+html[data-theme] .ant-collapse .ant-collapse-content,
+html[data-theme] .ant-input,
+html[data-theme] .ant-input-affix-wrapper,
+html[data-theme] .ant-checkbox-inner,
+html[data-theme] .ant-btn:not(.ant-btn-primary):not(.ant-btn-link):not(.ant-btn-text) {
+  background-color: var(--component-bg);
+}
+
+html[data-theme] .ant-card-bordered,
+html[data-theme] .ant-card .ant-card-head,
+html[data-theme] .ant-collapse,
+html[data-theme] .ant-collapse > .ant-collapse-item,
+html[data-theme] .ant-collapse > .ant-collapse-item > .ant-collapse-header,
+html[data-theme] .ant-collapse .ant-collapse-content {
+  border-color: var(--component-border);
+}
+
+html[data-theme] .ant-card .ant-card-body,
+html[data-theme] .ant-collapse .ant-collapse-content {
+  color: var(--component-text);
+}
+
+html[data-theme] .ant-collapse > .ant-collapse-item > .ant-collapse-header,
+html[data-theme] .ant-collapse .ant-collapse-content > .ant-collapse-content-box,
+html[data-theme] .ant-form-item-label > label,
+html[data-theme] .ant-typography,
+html[data-theme] .ant-btn:not(.ant-btn-primary):not(.ant-btn-link):not(.ant-btn-text),
+html[data-theme] .ant-input,
+html[data-theme] .ant-input-affix-wrapper {
+  color: var(--component-text);
+}
+
+html[data-theme] .ant-collapse .ant-collapse-content,
+html[data-theme] .ant-collapse-content > .ant-collapse-content-box {
+  background-color: var(--component-bg-soft);
+}
+
+html[data-theme] .ant-input::placeholder {
+  color: var(--component-text-secondary);
+  opacity: 1;
+}
+
+html[data-theme] .ant-typography.ant-typography-secondary,
+html[data-theme] .ant-form-item .ant-form-item-explain {
+  color: var(--component-text-secondary);
+}
+
+html[data-theme] .ant-checkbox-inner {
+  border-color: var(--component-border);
+}
+
+html[data-theme] .ant-divider {
+  background: var(--component-border-split);
+  border-color: var(--component-border-split);
+}
+
+/* 分割线（垂直方向） */
+html[data-theme] .ant-divider-vertical {
+  background: var(--component-border-split);
+}
+
+/* 夜间主题下的警告提示：antd 默认浅色底在深色页面上不可读 */
+html[data-theme='dark'] .ant-alert-info {
+  background: rgba(24, 144, 255, 0.15);
+  border-color: rgba(24, 144, 255, 0.35);
+}
+html[data-theme='dark'] .ant-alert-info .ant-alert-message,
+html[data-theme='dark'] .ant-alert-info .ant-alert-description {
+  color: #91caff;
+}
+html[data-theme='dark'] .ant-alert-success {
+  background: rgba(82, 196, 26, 0.15);
+  border-color: rgba(82, 196, 26, 0.35);
+}
+html[data-theme='dark'] .ant-alert-success .ant-alert-message,
+html[data-theme='dark'] .ant-alert-success .ant-alert-description {
+  color: #b7eb8f;
+}
+html[data-theme='dark'] .ant-alert-warning {
+  background: rgba(250, 173, 20, 0.15);
+  border-color: rgba(250, 173, 20, 0.35);
+}
+html[data-theme='dark'] .ant-alert-warning .ant-alert-message,
+html[data-theme='dark'] .ant-alert-warning .ant-alert-description {
+  color: #ffd666;
+}
+html[data-theme='dark'] .ant-alert-error {
+  background: rgba(245, 34, 45, 0.15);
+  border-color: rgba(245, 34, 45, 0.35);
+}
+html[data-theme='dark'] .ant-alert-error .ant-alert-message,
+html[data-theme='dark'] .ant-alert-error .ant-alert-description {
+  color: #ff7875;
+}
+
+/* highlight.js 代码块：默认引入的是 stackoverflow-light，仅夜间主题需要重配色 */
+html[data-theme] .hljs {
+  background: var(--hljs-bg);
+}
+html[data-theme='dark'] .hljs {
+  color: #c9d1d9;
+}
+html[data-theme='dark'] .hljs-comment,
+html[data-theme='dark'] .hljs-quote {
+  color: #8b949e;
+}
+html[data-theme='dark'] .hljs-keyword,
+html[data-theme='dark'] .hljs-selector-tag,
+html[data-theme='dark'] .hljs-deletion {
+  color: #ff7b72;
+}
+html[data-theme='dark'] .hljs-string,
+html[data-theme='dark'] .hljs-regexp,
+html[data-theme='dark'] .hljs-meta .hljs-string {
+  color: #a5d6ff;
+}
+html[data-theme='dark'] .hljs-number,
+html[data-theme='dark'] .hljs-literal,
+html[data-theme='dark'] .hljs-variable,
+html[data-theme='dark'] .hljs-template-variable,
+html[data-theme='dark'] .hljs-attr,
+html[data-theme='dark'] .hljs-attribute {
+  color: #79c0ff;
+}
+html[data-theme='dark'] .hljs-title,
+html[data-theme='dark'] .hljs-title.class_,
+html[data-theme='dark'] .hljs-title.function_ {
+  color: #d2a8ff;
+}
+html[data-theme='dark'] .hljs-built_in,
+html[data-theme='dark'] .hljs-type,
+html[data-theme='dark'] .hljs-section {
+  color: #ffa657;
+}
+html[data-theme='dark'] .hljs-name,
+html[data-theme='dark'] .hljs-tag,
+html[data-theme='dark'] .hljs-meta,
+html[data-theme='dark'] .hljs-addition {
+  color: #7ee787;
+}

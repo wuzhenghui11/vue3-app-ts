@@ -151,9 +151,13 @@
   --login-ink: #102b24;
   --login-text: #344c45;
   --login-border: #d7e3de;
+  --login-border-hover: #9ecbb9;
+  --login-muted: #8fa29b;
   --login-surface: #ffffff;
   --login-surface-soft: #f7fbf9;
   --login-error: #b42318;
+  --login-error-bg: #fffafa;
+  --login-checkbox-border: #bfd3cb;
 
   width: 100%;
   min-height: 100vh;
@@ -165,6 +169,49 @@
     radial-gradient(circle at 85% 82%, rgba(86, 179, 255, 0.14), transparent 44%),
     linear-gradient(140deg, #04241f 0%, #083d33 50%, #0a5543 100%);
   background-attachment: fixed;
+}
+
+/* 夜间主题下的登录卡片配色 */
+html[data-theme='dark'] .lg-bg {
+  --login-primary: #0ede99;
+  --login-primary-dark: #0abf85;
+  --login-primary-soft: rgba(14, 222, 153, 0.15);
+  --login-ink: rgba(255, 255, 255, 0.88);
+  --login-text: rgba(255, 255, 255, 0.65);
+  --login-border: #3a4a44;
+  --login-border-hover: #0ede99;
+  --login-muted: #7a8f88;
+  --login-surface: #1f2622;
+  --login-surface-soft: #242e29;
+  --login-error: #ff7875;
+  --login-error-bg: rgba(217, 45, 32, 0.12);
+  --login-checkbox-border: #3a4a44;
+}
+
+/* 护眼主题（米黄）下的登录卡片配色 */
+html[data-theme='eye'] .lg-bg {
+  --login-ink: #4a3f2a;
+  --login-text: #6b5f47;
+  --login-border: #ddd0ae;
+  --login-border-hover: #0a7f5f;
+  --login-muted: #a08f6f;
+  --login-surface: #fdf8ec;
+  --login-surface-soft: #f2ead2;
+  --login-error-bg: #f8ece2;
+  --login-checkbox-border: #c9b988;
+}
+
+/* 护眼绿主题下的登录卡片配色 */
+html[data-theme='eyeGreen'] .lg-bg {
+  --login-ink: #2f4a35;
+  --login-text: #47604e;
+  --login-border: #93c69b;
+  --login-border-hover: #0a7f5f;
+  --login-muted: #6f8f77;
+  --login-surface: #d5f0d9;
+  --login-surface-soft: #c3e6c9;
+  --login-error-bg: #f3e3e0;
+  --login-checkbox-border: #8dbb96;
 }
 
 .login-box {
@@ -239,17 +286,17 @@
       background-color 0.2s ease;
 
     &::placeholder {
-      color: #8fa29b;
+      color: var(--login-muted);
     }
 
     &:hover {
-      border-color: #9ecbb9;
+      border-color: var(--login-border-hover);
     }
 
     &:focus,
     &-focused {
       border-color: var(--login-primary);
-      background: #ffffff;
+      background: var(--login-surface);
       box-shadow: 0 0 0 3px rgba(10, 127, 95, 0.14);
       outline: none;
     }
@@ -268,13 +315,13 @@
       background-color 0.2s ease;
 
     &:hover {
-      border-color: #9ecbb9;
+      border-color: var(--login-border-hover);
     }
 
     &-focused,
     &:focus-within {
       border-color: var(--login-primary);
-      background: #ffffff;
+      background: var(--login-surface);
       box-shadow: 0 0 0 3px rgba(10, 127, 95, 0.14);
     }
   }
@@ -302,7 +349,7 @@
   :deep(.ant-input-password-icon) {
     margin: -6px;
     padding: 6px;
-    color: #8da099;
+    color: var(--login-muted);
     cursor: pointer;
     transition: color 0.2s ease;
 
@@ -314,7 +361,7 @@
   :deep(.ant-form-item-has-error .ant-input),
   :deep(.ant-form-item-has-error .ant-input-affix-wrapper) {
     border-color: #d92d20;
-    background: #fffafa;
+    background: var(--login-error-bg);
   }
 
   :deep(.ant-form-item-has-error .ant-input:focus),
@@ -341,7 +388,7 @@
   :deep(.ant-checkbox-inner) {
     width: 18px;
     height: 18px;
-    border-color: #bfd3cb;
+    border-color: var(--login-checkbox-border);
     border-radius: 5px;
   }
 
@@ -399,7 +446,7 @@
   :deep(.ant-btn:not(.ant-btn-primary):not(.ant-btn-link)) {
     border-color: var(--login-border);
     color: var(--login-ink);
-    background: #ffffff;
+    background: var(--login-surface);
 
     &:hover,
     &:focus {

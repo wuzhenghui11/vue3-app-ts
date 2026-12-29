@@ -1,4 +1,5 @@
 @import './base.css';
+@import './theme-overrides.css';
 
 #app {
   width: 100%;
@@ -13,6 +14,65 @@ a,
   text-decoration: none;
   color: hsla(160, 100%, 37%, 1);
   transition: 0.4s;
+}
+
+/* 主题变量：默认（浅色），:root 提供无属性时的兜底值 */
+:root,
+html[data-theme='light'] {
+  --app-bg: rgb(243, 243, 243);
+  --app-content-bg: #ffffff;
+  --component-bg: #ffffff;
+  --component-bg-soft: #fafafa;
+  --component-border: #d9d9d9;
+  --component-border-split: #f0f0f0;
+  --component-text: rgba(0, 0, 0, 0.85);
+  --component-text-secondary: rgba(0, 0, 0, 0.45);
+  --hljs-bg: #f6f6f6;
+}
+
+/* 夜间主题 */
+html[data-theme='dark'] {
+  --color-background: #141414;
+  --color-text: rgba(255, 255, 255, 0.85);
+  --app-bg: #111214;
+  --app-content-bg: #1f1f1f;
+  --component-bg: #1f1f1f;
+  --component-bg-soft: #2a2a2a;
+  --component-border: #444444;
+  --component-border-split: #333333;
+  --component-text: rgba(255, 255, 255, 0.85);
+  --component-text-secondary: rgba(255, 255, 255, 0.45);
+  --hljs-bg: #161b22;
+}
+
+/* 护眼主题（米黄） */
+html[data-theme='eye'] {
+  --color-background: #f7f1de;
+  --color-text: #4a3f2a;
+  --app-bg: #efe6c8;
+  --app-content-bg: #f7f1de;
+  --component-bg: #fdf8ec;
+  --component-bg-soft: #f2ead2;
+  --component-border: #ddd0ae;
+  --component-border-split: #e8dfc4;
+  --component-text: #4a3f2a;
+  --component-text-secondary: rgba(74, 63, 42, 0.55);
+  --hljs-bg: #f2ead2;
+}
+
+/* 护眼绿主题（豆沙绿） */
+html[data-theme='eyeGreen'] {
+  --color-background: #c7edcc;
+  --color-text: #2f4a35;
+  --app-bg: #b3ddba;
+  --app-content-bg: #c7edcc;
+  --component-bg: #d5f0d9;
+  --component-bg-soft: #b9e3bf;
+  --component-border: #93c69b;
+  --component-border-split: #a8dcae;
+  --component-text: #2f4a35;
+  --component-text-secondary: rgba(47, 74, 53, 0.55);
+  --hljs-bg: #b9e3bf;
 }
 
 @media (hover: hover) {
