@@ -5,6 +5,11 @@
   import LeftSidebar from './LeftSidebar.vue'
   import { useRoute } from 'vue-router'
   const route = useRoute()
+  const contentRef = ref(null)
+
+  function getScrollContainer () {
+    return contentRef.value
+  }
   onMounted(() => {
     console.log(route)
   })
@@ -16,13 +21,19 @@
     <a-layout class="second-wrap">
       <LeftSidebar class="siderbar"></LeftSidebar>
       <a-layout class="content-wrap">
-        <div class="content">
+        <div class="content" ref="contentRef">
           <router-view v-slot="{ Component, route }">
             <transition :name="route.meta.transition || 'fade'">
               <component :is="Component" :key="route.path" />
             </transition>
           </router-view>
         </div>
+        <a-back-top
+          class="app-back-top"
+          :target="getScrollContainer"
+          :visibility-height="200">
+          <div class="back-top-inner" aria-hidden="true">↑</div>
+        </a-back-top>
       </a-layout>
     </a-layout>
   </a-layout>
@@ -69,5 +80,26 @@
 .fade-enter-from,
 .fade-leave-to {
   opacity: 0;
+}
+.app-back-top {
+  z-index: 100;
+}
+.back-top-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgb(14, 222, 153);
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  &:hover {
+    background-color: #0abf85;
+  }
 }
 </style>
