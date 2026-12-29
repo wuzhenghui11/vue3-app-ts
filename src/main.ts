@@ -59,8 +59,13 @@ router.beforeResolve((to, from) => {
   console.log(to, from);
 })
 
-router.afterEach(() => {
+router.afterEach((to) => {
   NProgress.done()
+  const baseTitle = import.meta.env.VITE_PAGE_TITLE || ''
+  const routeTitle = typeof to.meta.title === 'string' ? to.meta.title : ''
+  document.title = routeTitle
+    ? baseTitle ? `${routeTitle} - ${baseTitle}` : routeTitle
+    : baseTitle
 })
 
 function render(props: any = {}) {

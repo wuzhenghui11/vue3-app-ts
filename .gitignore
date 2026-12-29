@@ -9,6 +9,7 @@ lerna-debug.log*
 
 node_modules
 .DS_Store
+.trae-html-share-packages/
 dist
 dist-ssr
 coverage
