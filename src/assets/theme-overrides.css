@@ -4,6 +4,32 @@
  * 浅色主题的变量值与 antd 默认值一致，因此默认外观不受影响。
  */
 
+/*
+ * antd 加载顺序晚于 base.css，其全局 reset 把 body、h1~h6 以及各组件根类
+ * （card 头部、form、alert、checkbox 等）的文字色固化为黑色，夜间主题下
+ * 页面标题、卡片标题等仍显示黑字。此处统一接管为主题文字色。
+ */
+html[data-theme] body,
+html[data-theme] h1,
+html[data-theme] h2,
+html[data-theme] h3,
+html[data-theme] h4,
+html[data-theme] h5,
+html[data-theme] h6,
+html[data-theme] caption,
+html[data-theme] .ant-alert,
+html[data-theme] .ant-card .ant-card-head,
+html[data-theme] .ant-card .ant-card-head-title,
+html[data-theme] .ant-card .ant-card-extra,
+html[data-theme] .ant-collapse,
+html[data-theme] .ant-form,
+html[data-theme] .ant-form-item-extra,
+html[data-theme] .ant-checkbox-wrapper,
+html[data-theme] .ant-checkbox + span,
+html[data-theme] .ant-btn-text {
+  color: var(--component-text);
+}
+
 html[data-theme] .ant-card,
 html[data-theme] .ant-card .ant-card-head,
 html[data-theme] .ant-collapse,
