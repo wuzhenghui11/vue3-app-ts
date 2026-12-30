@@ -176,7 +176,7 @@ describe('LeftSidebar 菜单状态持久化', () => {
       openKeys: [],
     }))
 
-    const { wrapper } = await mountSidebar('/')
+    const { wrapper } = await mountSidebar('/tool/image-cropper')
     const { selected, open } = readMenuKeys(wrapper)
 
     expect(selected).toEqual(['sub0-0'])
@@ -189,11 +189,25 @@ describe('LeftSidebar 菜单状态持久化', () => {
       openKeys: ['sub0', 'sub2', 'sub3'],
     }))
 
-    const { wrapper } = await mountSidebar('/')
+    const { wrapper } = await mountSidebar('/es6/let-const')
     const { selected, open } = readMenuKeys(wrapper)
 
     expect(selected).toEqual(['sub2-0'])
     expect(open).toEqual(['sub0', 'sub2', 'sub3'])
+  })
+
+  it('登录后进入首页时不再恢复上次会话的菜单选中状态', async () => {
+    window.localStorage.setItem(MENU_STATE_KEY, JSON.stringify({
+      path: '/es6/let-const',
+      openKeys: ['sub2'],
+    }))
+
+    const { wrapper } = await mountSidebar('/')
+    const { selected, open } = readMenuKeys(wrapper)
+
+    expect(selected).toEqual([])
+    expect(open).toEqual([])
+    expect(storage.has(MENU_STATE_KEY)).toBe(false)
   })
 
   it('当前路由命中菜单时以路由为准并写入存储', async () => {
@@ -246,7 +260,7 @@ describe('LeftSidebar 菜单状态持久化', () => {
     expect(saved.path).toBe('/tool/image-cropper')
     expect(saved.openKeys).toEqual(['sub0'])
 
-    const { wrapper: refreshed } = await mountSidebar('/')
+    const { wrapper: refreshed } = await mountSidebar('/tool/image-cropper')
     expect(readMenuKeys(refreshed).selected).toEqual(['sub0-0'])
     expect(readMenuKeys(refreshed).open).toEqual(['sub0'])
   })
@@ -259,7 +273,7 @@ describe('LeftSidebar 菜单状态持久化', () => {
     await wrapper.findAll('div').filter(node => node.text() === '闭包')[0].trigger('click')
     await flushPromises()
 
-    const { wrapper: refreshed } = await mountSidebar('/')
+    const { wrapper: refreshed } = await mountSidebar('/basic/close-func')
     const { selected, open } = readMenuKeys(refreshed)
 
     expect(selected).toEqual(['sub4-1'])

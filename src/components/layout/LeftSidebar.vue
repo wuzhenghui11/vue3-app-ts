@@ -194,8 +194,8 @@
       return
     }
 
-    if (storedState && applyMenuState(storedState)) return
-
+    // 当前路由不在菜单内（如登录后进入首页）时清空高亮与存储，
+    // 避免菜单停留在上次访问页面的选中状态。
     resetMenuState()
   }
 
