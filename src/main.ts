@@ -89,7 +89,7 @@ function render(props: any = {}) {
   }
 
   // app.config.performance = true
-  // app.config.compilerOptions.delimiters​ = ['{{', '}}']
+  // app.config.compilerOptions.delimiters = ['{{', '}}']
 
   // 自定义指令
   app.directive('color', {
