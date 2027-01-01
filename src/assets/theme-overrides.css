@@ -38,7 +38,9 @@ html[data-theme] .ant-collapse .ant-collapse-content,
 html[data-theme] .ant-input,
 html[data-theme] .ant-input-affix-wrapper,
 html[data-theme] .ant-checkbox-inner,
-html[data-theme] .ant-btn:not(.ant-btn-primary):not(.ant-btn-link):not(.ant-btn-text) {
+html[data-theme] .ant-btn:not(.ant-btn-primary):not(.ant-btn-link):not(.ant-btn-text):not(.batch-delete-btn),
+html[data-theme] .ant-table,
+html[data-theme] .ant-pagination-item {
   background-color: var(--component-bg);
 }
 
@@ -60,7 +62,7 @@ html[data-theme] .ant-collapse > .ant-collapse-item > .ant-collapse-header,
 html[data-theme] .ant-collapse .ant-collapse-content > .ant-collapse-content-box,
 html[data-theme] .ant-form-item-label > label,
 html[data-theme] .ant-typography,
-html[data-theme] .ant-btn:not(.ant-btn-primary):not(.ant-btn-link):not(.ant-btn-text),
+html[data-theme] .ant-btn:not(.ant-btn-primary):not(.ant-btn-link):not(.ant-btn-text):not(.batch-delete-btn),
 html[data-theme] .ant-input,
 html[data-theme] .ant-input-affix-wrapper {
   color: var(--component-text);
@@ -85,9 +87,134 @@ html[data-theme] .ant-checkbox-inner {
   border-color: var(--component-border);
 }
 
+/*
+ * 勾选态必须高于 html[data-theme] .ant-checkbox-inner 的优先级，
+ * 否则选中背景会被覆盖成组件底色，用户看不到选中状态。
+ * 同时覆盖全选的半选（indeterminate）状态。
+ */
+html[data-theme] .ant-checkbox-checked .ant-checkbox-inner,
+html[data-theme] .ant-checkbox-indeterminate .ant-checkbox-inner {
+  background-color: rgb(14, 222, 153);
+  border-color: rgb(14, 222, 153);
+}
+html[data-theme] .ant-checkbox-indeterminate .ant-checkbox-inner::after {
+  background-color: rgb(14, 222, 153);
+}
+
+/* 选中行高亮（配合 a-table 的 rowClassName 使用） */
+html[data-theme] .ant-table-tbody > tr.user-row-selected > td,
+html[data-theme] .ant-table-tbody > tr.user-row-selected:hover > td {
+  background-color: var(--app-selected-bg);
+}
+
 html[data-theme] .ant-divider {
   background: var(--component-border-split);
   border-color: var(--component-border-split);
+}
+
+/* 表格（用户列表页等）：antd 默认浅色底/黑字，主题下统一接管 */
+html[data-theme] .ant-table {
+  color: var(--component-text);
+}
+html[data-theme] .ant-table-thead > tr > th {
+  background: var(--component-bg-soft);
+  border-bottom-color: var(--component-border);
+  color: var(--component-text);
+}
+html[data-theme] .ant-table-thead > tr > th:not(:last-child):not(.ant-table-selection-column):not(.ant-table-row-expand-icon-cell):not([colspan])::before {
+  background: var(--component-border-split);
+}
+html[data-theme] .ant-table-tbody > tr > td {
+  border-bottom-color: var(--component-border-split);
+  color: var(--component-text);
+}
+html[data-theme] .ant-table-tbody > tr.ant-table-row:hover > td {
+  background: var(--component-bg-soft);
+}
+
+/* 固定列（操作列）：滚动时需要不透明底色，覆盖被滚过的单元格内容 */
+html[data-theme] .ant-table-thead > tr > th.ant-table-cell-fix-right {
+  background: var(--component-bg-soft);
+}
+html[data-theme] .ant-table-tbody > tr > td.ant-table-cell-fix-right {
+  background: var(--component-bg);
+}
+html[data-theme] .ant-table-tbody > tr.user-row-selected > td.ant-table-cell-fix-right {
+  background: var(--app-selected-bg);
+}
+html[data-theme] .ant-table-tbody > tr.ant-table-row:hover > td.ant-table-cell-fix-right {
+  background: var(--component-bg-soft);
+}
+html[data-theme] .ant-pagination,
+html[data-theme] .ant-pagination-item a {
+  color: var(--component-text);
+}
+html[data-theme] .ant-pagination-item {
+  border-color: var(--component-border);
+}
+html[data-theme] .ant-pagination-item-active {
+  border-color: rgb(14, 222, 153);
+}
+html[data-theme] .ant-pagination-item-active a {
+  color: rgb(14, 222, 153);
+}
+html[data-theme] .ant-pagination-prev .ant-pagination-item-link,
+html[data-theme] .ant-pagination-next .ant-pagination-item-link {
+  background-color: var(--component-bg);
+  border-color: var(--component-border);
+  color: var(--component-text);
+}
+html[data-theme] .ant-pagination-disabled .ant-pagination-item-link,
+html[data-theme] .ant-pagination-disabled:hover .ant-pagination-item-link {
+  color: var(--component-text-secondary);
+  border-color: var(--component-border);
+}
+html[data-theme] .ant-empty-description {
+  color: var(--component-text-secondary);
+}
+
+/* 弹窗（创建/编辑/查看用户等）：antd 默认白底黑字，主题下统一接管 */
+html[data-theme] .ant-modal-content,
+html[data-theme] .ant-modal-header,
+html[data-theme] .ant-modal-footer {
+  background-color: var(--component-bg);
+}
+html[data-theme] .ant-modal-title,
+html[data-theme] .ant-modal-confirm-title,
+html[data-theme] .ant-modal-confirm-content {
+  color: var(--component-text);
+}
+html[data-theme] .ant-modal-footer {
+  border-top-color: var(--component-border-split);
+}
+html[data-theme] .ant-modal-close,
+html[data-theme] .ant-modal-confirm-btns .ant-btn {
+  color: var(--component-text);
+}
+html[data-theme] .ant-modal-close:hover {
+  color: var(--component-text-secondary);
+}
+html[data-theme] .ant-modal-confirm-btns .ant-btn-primary {
+  color: #fff;
+}
+
+/* 气泡确认框（删除确认）与浮层 */
+html[data-theme] .ant-popover {
+  color: var(--component-text);
+}
+html[data-theme] .ant-popover-inner {
+  background-color: var(--component-bg);
+}
+html[data-theme] .ant-popover-title {
+  color: var(--component-text);
+  border-bottom-color: var(--component-border-split);
+}
+html[data-theme] .ant-popover-inner-content,
+html[data-theme] .ant-popover-message {
+  color: var(--component-text);
+}
+html[data-theme] .ant-popover-buttons .ant-btn-primary {
+  color: #fff;
 }
 
 /* 分割线（垂直方向） */

@@ -34,8 +34,9 @@ httpService.interceptors.request.use(req => {
 httpService.interceptors.response.use(res => {
 	return res
 }, err => {
-	// 请求失败！提示服务器错误
-	message.warning('网络错误')
+	// 服务端返回了具体原因时优先展示（如 409 email 已存在、400 参数校验失败）
+	const serverMsg = err?.response?.data?.message
+	message.warning(serverMsg || '网络错误')
 	return Promise.reject(err)
 })
 

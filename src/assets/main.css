@@ -28,6 +28,7 @@ html[data-theme='light'] {
   --component-text: rgba(0, 0, 0, 0.85);
   --component-text-secondary: rgba(0, 0, 0, 0.45);
   --hljs-bg: #f6f6f6;
+  --app-selected-bg: #e6f9f1;
 }
 
 /* 夜间主题 */
@@ -43,6 +44,7 @@ html[data-theme='dark'] {
   --component-text: rgba(255, 255, 255, 0.85);
   --component-text-secondary: rgba(255, 255, 255, 0.45);
   --hljs-bg: #161b22;
+  --app-selected-bg: #1c4537;
 }
 
 /* 护眼主题（米黄） */
@@ -58,6 +60,7 @@ html[data-theme='eye'] {
   --component-text: #4a3f2a;
   --component-text-secondary: rgba(74, 63, 42, 0.55);
   --hljs-bg: #f2ead2;
+  --app-selected-bg: #dbe7d8;
 }
 
 /* 护眼绿主题（豆沙绿） */
@@ -73,6 +76,7 @@ html[data-theme='eyeGreen'] {
   --component-text: #2f4a35;
   --component-text-secondary: rgba(47, 74, 53, 0.55);
   --hljs-bg: #b9e3bf;
+  --app-selected-bg: #b5dec6;
 }
 
 @media (hover: hover) {

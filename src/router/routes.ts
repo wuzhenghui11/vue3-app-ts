@@ -1,5 +1,8 @@
 const layoutView = () => import('@/components/layout/LayoutView.vue')
 
+// user
+const UserListView = () => import('@/views/user/UserListView.vue')
+
 // tool
 const ImageCropper = () => import('@/views/conversionTool/ImageCropper.vue')
 
@@ -205,6 +208,18 @@ const routes = [
         meta: { title: 'globalThis', requiresAuth: true },
       },
     ]
+  },
+  {
+    name: '用户管理',
+    path: '/user',
+    children: [
+      {
+        name: '用户列表',
+        path: '/user/list',
+        component: UserListView,
+        meta: { title: '用户列表', requiresAuth: true },
+      },
+    ],
   }
 ]
 
