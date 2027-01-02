@@ -26,11 +26,14 @@
   const sortOrder = ref<'ascend' | 'descend' | ''>('')
 
   const PAGE_SIZE = 10
+  const PAGE_SIZE_OPTIONS = ['5', '10', '20']
   const pagination = reactive({
     current: 1,
     pageSize: PAGE_SIZE,
     total: 0,
-    showSizeChanger: false,
+    // 每页条数可切换 5 / 10 / 20，默认 10
+    showSizeChanger: true,
+    pageSizeOptions: PAGE_SIZE_OPTIONS,
     showTotal: (total: number) => `共 ${total} 条`,
   })
 
@@ -131,9 +134,15 @@
     handleSearch()
   }
 
-  // 翻页与排序统一由表格 change 事件处理
+  // 翻页、切换每页条数与排序统一由表格 change 事件处理
   function handlePageChange (pag: any, _filters: any, sorter: any) {
-    pagination.current = pag.current
+    // 切换每页条数后回到第 1 页，避免停留在超出范围的页码
+    if (pag.pageSize !== pagination.pageSize) {
+      pagination.pageSize = pag.pageSize
+      pagination.current = 1
+    } else {
+      pagination.current = pag.current
+    }
     // sorter 为空对象表示取消排序
     if (sorter && sorter.field && sorter.order) {
       sortField.value = sorter.field
